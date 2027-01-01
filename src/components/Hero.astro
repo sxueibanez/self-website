@@ -1,0 +1,37 @@
+---
+import { siteConfig as profile } from "../config";
+const waves = Array.from({length: 49}, (_, i) => {
+  const y = 85 + 6*i;
+  return `M-10 ${y} C160 ${y+380-i*10} 260 ${y-340+i*9} 440 ${y-40} S680 ${y-140} 780 ${y-65}`;
+});
+---
+<section id="hero">
+  <svg viewBox="0 -60 760 560" aria-hidden="true">
+    {waves.map(d => <path d={d} fill="none" stroke="#234fd6" stroke-width="1.2" />)}
+  </svg>
+  <div class="intro">
+    <small>King William, Virginia</small>
+    <h1>Shan Xue<br/><span>Ibanez</span></h1>
+    <p>{profile.title} · Old Dominion University</p>
+    <div class="actions">
+      <a href="#projects">View projects ↓</a>
+      <a href={`mailto:${profile.social.email}`}>Email me ↗</a>
+    </div>
+  </div>
+</section>
+<style>
+#hero{position:relative;overflow:hidden;display:flex;align-items:center;min-height:90svh;background:radial-gradient(ellipse at top right,#dce7ff,transparent 70%),#f8faff}
+.intro{position:relative;padding:8rem 7vw 6rem}
+small{display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:.13em;font-size:13px}
+small:before{content:"";width:9px;height:9px;background:#234fd6;border-radius:50%}
+h1{font:700 clamp(64px,10vw,165px)/.94 Arial,sans-serif;letter-spacing:-.075em;margin:30px 0}
+span{color:#234fd6}
+p{font:normal clamp(17px,1.55vw,24px)/1.5 Arial,sans-serif;color:#44516a}
+svg{position:absolute;width:63%;right:-9%;mask-image:linear-gradient(90deg,transparent,#000 28%)}
+.actions{display:flex;gap:14px;margin-top:36px}
+a{border:1px solid #234fd6;padding:14px 20px;border-radius:8px;color:#234fd6;font-size:15px}
+a:first-child,a:hover{background:#234fd6;color:white}
+a:first-child:hover{background:#163899}
+@media(max-width:800px){svg{bottom:-10vw;width:92%;right:-17%}.intro{padding:7rem 6vw 58vw}a{padding:12px;font-size:13px}#hero{min-height:0}h1{font-size:17vw}}
+</style>
+
